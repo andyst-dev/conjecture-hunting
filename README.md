@@ -23,6 +23,7 @@ All work here is **AI-assisted and unrefereed**. The protocol every case follows
 | [Easlick, non-transitive dice, Conj. 1](cases/easlick-dice-conj1/CASE.md) | arXiv:2610.40321 | Proved for every n ≥ 7 (explicit cycles for n ≤ 60 plus a general block construction for n ≥ 49) under the reading the paper's evidence uses; unrefereed; the literal "a cycle of length n" reading fails at n = 7 |
 | [Knor–Sedlar–Škrekovski, Problem 17 (interval index)](cases/kss-interval-index/CASE.md) | arXiv:2610.39966 | No counterexample: dumbbell D_n is the unique pendant-free maximiser for n = 9, 10 and Problem 17(a) holds for n ≤ 10, both exhaustive (paper: no computation). n = 8 has 9 extremal graphs, of which the paper names 3. Weak annealing screen up to n = 30 |
 | [Tamura–Palacios–Petojević, A(T) ≤ A(P_n)](cases/tamura-asymmetry-trees/CASE.md) | arXiv:2610.05663 (Sec. 7) | No counterexample among all trees with n ≤ 21, exhaustive and exact (paper: no computation). A(T) equals the total transmission irregularity |
+| [Cazenave, spectral conjectures (Conj. 2: λ₂ ≤ μ₁ − 2)](cases/cazenave-spectral/CASE.md) | arXiv:2611.03879 (Sec. 7) | **Refuted (unrefereed, authors not yet contacted):** two copies of K₄ − e joined by a path, n = 11, violate Conj. 2; exact standalone verifier. No counterexample on n ≤ 10 (exhaustive float screen), so 11 is the minimum order. Conj. 1, 3–7: no counterexample in an annealing screen n = 10–20 |
 
 ## Layout
 ```
