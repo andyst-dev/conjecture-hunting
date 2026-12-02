@@ -40,7 +40,7 @@ All counts are in `data/counts.jsonl`.
 - **The other columns of Baird et al.'s Table 1 (n = 10).** `cop2.c` is an exact two-cop game solver; it takes a shortcut for graphs with domination number ≤ 2 or that are cop-win, and the shortcut is checked against the full game for n ≤ 8. It finds that 11,716,570 of the 11,716,571 connected graphs have cop number ≤ 2. The only exception is the Petersen graph (`ICOf@pSb?`), whose cop number is 3. This confirms f₃(10) = 1 and gives **f₂(10) = 11,716,570 − 2,258,314 = 9,458,256**, against the published 9,458,257. So the error is exactly one cop-win graph that their table counts as 2-cop-win. Their total and their f₃ are correct.
 - **The misclassified graph could not be identified.** We tried two routes:
   - Capture time. At n = 10 the maximum capture time is 6, as expected from Gavenčiak's n − 4, but it is attained by 1,199 graphs, so it does not single out one graph. Full histogram in `data/counts.jsonl`.
-  - Plausible faulty dismantling rules (scratch test, not committed): open neighbourhoods, a dominator that need not be adjacent, a single sweep, dominators restricted by index order, stopping at two vertices. None of them reproduces OEIS for n ≤ 9 while losing exactly one graph at n = 10.
+  - Plausible faulty dismantling rules (`bug_models.c`): open neighbourhoods, a dominator that need not be adjacent, a single sweep, dominators restricted by index order, stopping at two vertices. None of them reproduces OEIS for n ≤ 9 while losing exactly one graph at n = 10.
 
   A single miss at n = 10 with every smaller order correct looks more like a data problem, such as a corrupted or duplicated entry in their graph list, than a logic error. Without their data this is a guess. Anyone with their list can run `./dismantle -v` on it.
 - a(11) = 151,084,672 (both methods agree on both halves of the geng split) is new as far as we could find.
@@ -53,6 +53,7 @@ All counts are in `data/counts.jsonl`.
 - `dismantle.c`, `copgame.c`: the two counters. `-v` prints one 0/1 per input graph.
 - `cop2.c`: two-cop game solver (cop number ≤ 2?). `-g` disables the shortcuts, `-l` lists graphs that need 3 or more cops.
 - `capture.c`: capture-time histogram of cop-win graphs; `-m K` lists graphs with capture time ≥ K.
+- `bug_models.c`: the faulty-rule variants tried above.
 - `test_agree.py`: cross-check (graph by graph for n ≤ 9). It also checks that `cop2` gives the same answers with and without shortcuts for n ≤ 8, and that Petersen needs 3 cops.
 - `verify_a220840.py`: standalone check of a(10) = 2,258,314. It builds geng and uses only the game solver `copgame.c`, never the dismantling code.
 - `data/counts.jsonl`: all counts.
