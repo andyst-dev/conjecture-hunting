@@ -1,6 +1,6 @@
 # Number of cop-win graphs of order 10 (OEIS A220840; Baird et al. 2014, Table 1)
 
-**Status:** refuted, for a published count rather than a conjecture. OEIS A220840 and Baird et al. give a(10) = 2,258,313. Two independent exact implementations here both give **2,258,314**, matching the count reported in arXiv:2611.37649. We also computed a new term, **a(11) = 151,084,672**; see the coverage table for how far its cross-check got.
+**Status:** refuted, for a published count rather than a conjecture. OEIS A220840 and Baird et al. give a(10) = 2,258,313. Two independent exact implementations here both give **2,258,314**, matching the count reported in arXiv:2611.37649. We also computed a new term, **a(11) = 151,084,672**, with both methods.
 **Date:** 2026-12-02 · **Tools:** nauty 2.8.8 `geng`, C, Python 3 + networkx · **AI-assisted (Claude), unrefereed**
 
 ## Statement
@@ -16,7 +16,7 @@ arXiv:2611.37649 (*Graph reductions and the topology of flag complexes*, v1, 27 
 |---|---|---|---|---|
 | 1–9 | 1, 1, 2, 6, 21, 112, 853, 11117, 261080 | 1, 1, 2, 5, 16, 68, 403, 3791, 65561 | identical | identical |
 | 10 | 11,716,571 | **2,258,313** | **2,258,314** | **2,258,314** |
-| 11 | 1,006,700,565 | not published | 151,084,672 | see coverage |
+| 11 | 1,006,700,565 | not published | 151,084,672 | 151,084,672 |
 
 Our geng output matches the published connected-graph counts for every n ≤ 11, so the graph enumeration itself is complete.
 
@@ -31,13 +31,13 @@ Our geng output matches the published connected-graph counts for every n ≤ 11,
 | all connected graphs | n ≤ 9 | both C programs, graph by graph; Python solver for n ≤ 7 | agree with OEIS |
 | all connected graphs | n = 10 | both C programs (counts) | 2,258,314 (OEIS: 2,258,313) |
 | all connected graphs | n = 11 | `dismantle` (geng split 0/2, 1/2) | 73,235,662 + 77,849,010 = 151,084,672 |
-| all connected graphs | n = 11 | `copgame` | see `data/counts.jsonl` (run started 2026-12-02; filled in if it finished) |
+| all connected graphs | n = 11 | `copgame` (same split) | 73,235,662 + 77,849,010 = 151,084,672 (agrees) |
 
 All counts are in `data/counts.jsonl`.
 
 ## Findings
 - a(10) = 2,258,314, not 2,258,313. Two independent algorithms agree here, and so does arXiv:2611.37649, which used its own code. Since Baird et al.'s three columns sum exactly to all connected graphs, the most likely error is one cop-win graph that their Table 1 counts as 2-cop-win. That would make f₂(10) = 9,458,256, but we did not recompute f₂.
-- a(11) = 151,084,672 is new as far as we could find.
+- a(11) = 151,084,672 (both methods agree on both halves of the geng split) is new as far as we could find.
 - We cannot identify the misclassified graph because Baird et al.'s list is not available. Anyone with their data can run `./dismantle -v` on it.
 
 ## Open leads

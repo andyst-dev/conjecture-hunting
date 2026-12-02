@@ -8,4 +8,4 @@
 {"n": 8, "connected": 11117, "copwin_dismantle": 3791, "copwin_game": 3791, "oeis_A220840": 3791}
 {"n": 9, "connected": 261080, "copwin_dismantle": 65561, "copwin_game": 65561, "oeis_A220840": 65561}
 {"n": 10, "connected": 11716571, "copwin_dismantle": 2258314, "copwin_game": 2258314, "oeis_A220840": 2258313, "note": "mismatch with OEIS / Baird et al.; agrees with arXiv:2611.37649"}
-{"n": 11, "connected": 1006700565, "copwin_dismantle": 151084672, "copwin_game": null, "parts": {"0/2": [486517226, 73235662], "1/2": [520183339, 77849010]}, "note": "new term; game cross-check pending at time of writing"}
+{"n": 11, "connected": 1006700565, "copwin_dismantle": 151084672, "copwin_game": 151084672, "parts": {"0/2": [486517226, 73235662], "1/2": [520183339, 77849010]}, "note": "new term; both methods agree on both geng parts"}
