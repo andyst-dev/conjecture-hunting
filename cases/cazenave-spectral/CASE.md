@@ -1,6 +1,6 @@
 # Cazenave, spectral graph theory conjectures: λ₂ ≤ μ₁ − 2 (arXiv:2611.03879, Conjecture 2)
 
-**Status:** refuted (Conjecture 2). Smallest counterexample found has n = 11; there is none on n ≤ 10 (exhaustive float screen of all 11,989,763 connected graphs with 2 ≤ n ≤ 10, minimum slack 0.037), so 11 is the minimum order. Conjectures 1, 3–7 of the same section: no counterexample in a float annealing screen (n = 10–20).
+**Status:** refuted (Conjecture 2). Smallest counterexample found has n = 11; there is none on n ≤ 10 (exhaustive float screen of all 11,989,763 connected graphs with 2 ≤ n ≤ 10, minimum slack 0.037), so 11 is the minimum order; and **D(4,3) is the only counterexample on 11 vertices** (exhaustive float screen of all 1,006,700,565 connected graphs, next-smallest slack +0.0195). Conjectures 1, 3–7 of the same section: no counterexample in a float annealing screen (n = 10–20).
 **Date:** 2026-12-01 · **Tools:** Python 3, numpy, networkx, python-flint, sympy · **AI-assisted (Claude), unrefereed**
 
 ## Statement
@@ -44,6 +44,7 @@ Cross-check of the float screen against exact arithmetic: `test_float_vs_exact.p
 | All connected graphs | n = 8, 9, 10 | exhaustive float screen of Conj. 2 (`enumerate_c2.py`; n = 8, 9 lists deduplicated exactly and checked against A001349; n = 10 = every one-vertex extension of the 261,080 graphs on 9 vertices) | no violation. Minimum slack μ₁ − 2 − λ₂ by n: 1, 1, 0.796, 0.618, 0.485, 0.388, 0.228, 0.133, 0.0374 for n = 2..10; the n = 10 minimiser is D(4,2). Margin ≥ 0.037, far above float error |
 | Barbells (two K_k + path of p vertices) | 3 ≤ k ≤ 40, p ≤ 8 | float (`family_c2.py`) | slack > 0 but → 0 exponentially in p (2·10⁻¹³ at k = 40) |
 | D(k,p): two copies of K_k − e joined by a path at an endpoint of the missing edge | 3 ≤ k ≤ 40, p ≤ 8 | float, then exact for 3 members | **125 of 174 violate Conj. 2**; smallest n = 11 |
+| All connected graphs (geng, nauty 2.8.8; total matches A001349) | n = 11 | float screen `screen11.c`: exact-reasoning prefilter λ₂ ≤ Δ − 1 ≤ μ₁ − 2 (inertia of A − (Δ−1+10⁻⁷)I by LDLᵀ), then Jacobi eigenvalues on the 3,143 survivors; prefilter audited on all graphs n ≤ 9 by `test_screen11.py` and reproduces the n = 7–10 minimum slacks above exactly | **1 violation: D(4,3)** (graph6 `J?`CQGoiAg?`, slack −0.02315). Next smallest slack +0.01952 (`J?`@dPSiQh?`, m = 18). Logs `data/screen11_part{0,1}.txt` |
 | Simulated annealing, every Section 7 conjecture (and the two strengthenings for n = 11, 12, 14) | n = 10, 11, 12 (6 restarts × 3000 steps), n = 14, 16, 20 (4 × 2000) | float (`anneal.py`, log `data/anneal_log.txt`) | Conj. 2 violated at n = 11, 12 (annealing rediscovers D(4,3) and D(5,2), with exactly the same slack); n = 10 best slack 0.0374 = D(4,2). No violation of any other conjecture |
 
 ## Findings
@@ -68,7 +69,7 @@ Why it works: in a barbell the attachment vertex of each clique gets degree k, w
 Literature note: Conj. 2 is a natural strengthening of the true inequality λ₁ ≤ Δ ≤ μ₁ − 1 for λ₂. The paper's own Theorem 1 gives only λ₂ ≤ μ₂ − 1 ≤ μ₁ − 1.
 
 ## Open leads
-- Is D(4,3) the unique counterexample on 11 vertices? An exhaustive n = 11 screen needs geng (not installable in this sandbox).
+- (Done 2026-12-02: D(4,3) is the unique counterexample on 11 vertices.) Next: n = 12 (≈ 1.6 × 10¹¹ graphs) is out of reach with this method; D(5,2) is known there.
 - What is sup (λ₂ − μ₁ + 2)? On D(k,8) the violation grows to 0.345 at k = 40; it may converge to a constant.
 - The same "unsaturated attachment vertex" idea is worth trying on the other Laplacian-versus-adjacency conjectures of the corpus (e.g. the 16,630 open ones in the paper's archive, not fetched).
 - Contact the author before any public announcement (CLAUDE.md etiquette).
@@ -81,3 +82,4 @@ Literature note: Conj. 2 is a natural strengthening of the true inequality λ₁
 - `family_c2.py`: barbell and D(k,p) families; `data/family_c2.jsonl`
 - `enumerate_c2.py`: exhaustive Conj. 2 screen for n ≤ 10; `data/enum_c2_log.txt`, `data/enum_c2_minslack.json`, `data/enum_c2_hits.jsonl`
 - `verify_c2.py`: standalone exact verifier of the counterexamples
+- `screen11.c`: exhaustive n = 11 screen over geng output (geng built by `../copwin-count-a220840/build.sh`); `test_screen11.py`: audit of its prefilter on all graphs with n ≤ 9

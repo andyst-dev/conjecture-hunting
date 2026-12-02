@@ -1,0 +1,4 @@
+H J?AA@_gdAS? 0.0487576669
+H J?`CQGoiAg? -0.0231524874
+H J?`CQGoiai? 0.0422888662
+S total 520183339 survivors 1710 fallback 0 violations 1 minslack -0.0231524874 at J?`CQGoiAg?
