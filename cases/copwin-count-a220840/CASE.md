@@ -1,6 +1,6 @@
-# Number of cop-win graphs of order 10 (OEIS A220840; Baird et al. 2014, Table 1)
+# Number of cop-win graphs of orders 10 and 11 (OEIS A220840)
 
-**Status:** refuted, for a published count rather than a conjecture. OEIS A220840 and Baird et al. give a(10) = 2,258,313. Two independent exact implementations here both give **2,258,314**, matching the count reported in arXiv:2611.37649. We also computed a new term, **a(11) = 151,084,672**, with both methods.
+**Status:** refuted (the order-10 count of Baird et al. and OEIS A220840), reproducing the correction by Dochtermann et al. Both exact implementations give **a(10) = 2,258,314** and **a(11) = 151,084,672**, as reported by Dochtermann et al. in 2023. [Dochtermann et al., Table 1](https://github.com/Geometric-and-Combinatorial-Structures/Minimal-graphs-for-contractible-and-dismantlable-properties/blob/main/images/Table-1.png)
 **Date:** 2026-12-02 · **Tools:** nauty 2.8.8 `geng`, C, Python 3 + networkx · **AI-assisted (Claude), unrefereed**
 
 ## Statement
@@ -9,14 +9,14 @@ A finite connected graph is *cop-win* if one cop can always catch the robber in 
 OEIS [A220840](https://oeis.org/A220840) ("Number of 1-cop-win graphs of order n") reads 1, 1, 2, 5, 16, 68, 403, 3791, 65561, 2258313 for n = 1..10. Its references are W. Baird's MS thesis (2011) and Baird, Beveridge, Bonato, Codenotti, Maurer et al., *On the minimum order of k-cop-win graphs* (arXiv:1308.2841, 2014). Table 1 of that paper lists f₁(10) = 2,258,313 and f₂(10) = 9,458,257 (2-cop-win), plus f₃(10) = 1 (the Petersen graph). These sum to all 11,716,571 connected graphs on 10 vertices. The paper computed f₁ "by checking for cop-win orderings".
 
 ## Prior status
-arXiv:2611.37649 (*Graph reductions and the topology of flag complexes*, v1, 27 Nov 2026) checks dominated-vertex deletion against cop-win testing as a side cross-check. It reports 2,258,314 cop-win graphs of order 10, "one more than the 2,258,313 reported by Baird et al.", and leaves the discrepancy unresolved. We found no other source, and no source at all for n = 11. OEIS marks A220840 with the keyword "more".
+Dochtermann, Espinoza, Frías-Armenta and Hernández report both counts in the 0-dismantlable column of Table 1. Their article appeared in *Discrete Mathematics* in 2023. Espinoza et al. reproduce both values in Table 2 of their 2026 preprint and explicitly note the discrepancy with Baird et al. at order 10. [2023 article](https://doi.org/10.1016/j.disc.2023.113516) · [Table 1](https://github.com/Geometric-and-Combinatorial-Structures/Minimal-graphs-for-contractible-and-dismantlable-properties/blob/main/images/Table-1.png) · [2026 preprint, Table 2](https://arxiv.org/html/2611.37649v1#S5.T2)
 
 ## Reproduction of the published values
-| n | connected graphs (A001349) | Baird et al. / OEIS f₁(n) | ours, dismantling | ours, game solver |
-|---|---|---|---|---|
-| 1–9 | 1, 1, 2, 6, 21, 112, 853, 11117, 261080 | 1, 1, 2, 5, 16, 68, 403, 3791, 65561 | identical | identical |
-| 10 | 11,716,571 | **2,258,313** | **2,258,314** | **2,258,314** |
-| 11 | 1,006,700,565 | not published | 151,084,672 | 151,084,672 |
+| n | connected graphs (A001349) | Baird et al. / OEIS f₁(n) | Dochtermann et al. (2023) | ours, dismantling | ours, game solver |
+|---|---|---|---|---|---|
+| 1–9 | 1, 1, 2, 6, 21, 112, 853, 11117, 261080 | 1, 1, 2, 5, 16, 68, 403, 3791, 65561 | same as Baird et al. | identical | identical |
+| 10 | 11,716,571 | **2,258,313** | **2,258,314** | **2,258,314** | **2,258,314** |
+| 11 | 1,006,700,565 | — | 151,084,672 | 151,084,672 | 151,084,672 |
 
 Our geng output matches the published connected-graph counts for every n ≤ 11, so the graph enumeration itself is complete.
 
@@ -36,14 +36,13 @@ Our geng output matches the published connected-graph counts for every n ≤ 11,
 All counts are in `data/counts.jsonl`.
 
 ## Findings
-- a(10) = 2,258,314, not 2,258,313. Two independent algorithms agree here, and so does arXiv:2611.37649, which used its own code.
-- **The other columns of Baird et al.'s Table 1 (n = 10).** `cop2.c` is an exact two-cop game solver; it takes a shortcut for graphs with domination number ≤ 2 or that are cop-win, and the shortcut is checked against the full game for n ≤ 8. It finds that 11,716,570 of the 11,716,571 connected graphs have cop number ≤ 2. The only exception is the Petersen graph (`ICOf@pSb?`), whose cop number is 3. This confirms f₃(10) = 1 and gives **f₂(10) = 11,716,570 − 2,258,314 = 9,458,256**, against the published 9,458,257. So the error is exactly one cop-win graph that their table counts as 2-cop-win. Their total and their f₃ are correct.
-- **The misclassified graph could not be identified.** We tried two routes:
+- Both exact algorithms reproduce a(10) = 2,258,314 and a(11) = 151,084,672. The two algorithms agree on both halves of the geng split at order 11.
+- **The other columns of Baird et al.'s Table 1 (n = 10).** `cop2.c` is an exact two-cop game solver. It takes a shortcut for graphs with domination number ≤ 2 or that are cop-win, and the shortcut is checked against the full game for n ≤ 8. It finds that 11,716,570 of the 11,716,571 connected graphs have cop number ≤ 2. The only exception is the Petersen graph (`ICOf@pSb?`), whose cop number is 3. This confirms f₃(10) = 1 and gives **f₂(10) = 11,716,570 − 2,258,314 = 9,458,256**. Baird et al.'s table undercounts f₁ by one and overcounts f₂ by one, with the same total and f₃. These are differences in aggregate counts. The cause and the individual graph classifications remain unknown.
+- **Checks on the order-10 discrepancy.** We tried two routes:
   - Capture time. At n = 10 the maximum capture time is 6, as expected from Gavenčiak's n − 4, but it is attained by 1,199 graphs, so it does not single out one graph. Full histogram in `data/counts.jsonl`.
   - Plausible faulty dismantling rules (`bug_models.c`): open neighbourhoods, a dominator that need not be adjacent, a single sweep, dominators restricted by index order, stopping at two vertices. None of them reproduces OEIS for n ≤ 9 while losing exactly one graph at n = 10.
 
-  A single miss at n = 10 with every smaller order correct looks more like a data problem, such as a corrupted or duplicated entry in their graph list, than a logic error. Without their data this is a guess. Anyone with their list can run `./dismantle -v` on it.
-- a(11) = 151,084,672 (both methods agree on both halves of the geng split) is new as far as we could find.
+  With Baird et al.'s graph list and classifications, `./dismantle -v` could compare the results graph by graph.
 
 ## Open leads
 - Submit the correction (a(10) = 2,258,314, plus a(11)) to OEIS, and tell Baird, Beveridge or Bonato that f₂(10) should be 9,458,256. That is up to Andy; the repo makes no external contact.

@@ -1,6 +1,6 @@
 # Cazenave, spectral graph theory conjectures: λ₂ ≤ μ₁ − 2 (arXiv:2611.03879, Conjecture 2)
 
-**Status:** refuted (Conjecture 2). Smallest counterexample found has n = 11; there is none on n ≤ 10 (exhaustive float screen of all 11,989,763 connected graphs with 2 ≤ n ≤ 10, minimum slack 0.037), so 11 is the minimum order; and **D(4,3) is the only counterexample on 11 vertices** (exhaustive float screen of all 1,006,700,565 connected graphs, next-smallest slack +0.0195). Conjectures 1, 3–7 of the same section: no counterexample in a float annealing screen (n = 10–20).
+**Status:** refuted (Conjecture 2), reproducing Wang and Zhu. Our exact certificate verifies that D(4,3) violates the conjecture. Our exhaustive floating-point screens reproduce its minimum order of 11 and uniqueness at that order up to isomorphism, which Wang and Zhu established by exact computation. Conjectures 1, 3–7 of the same section: no counterexample in a float annealing screen (n = 10–20). [Wang and Zhu (2026), Theorems 1 and 5](https://hexagonmath.org/pdf/2611.01139v1)
 **Date:** 2026-12-01 · **Tools:** Python 3, numpy, networkx, python-flint, sympy · **AI-assisted (Claude), unrefereed**
 
 ## Statement
@@ -18,7 +18,7 @@ Section 7 ("most interesting unrefuted conjectures"), formulas as printed:
 
 ## Prior status
 - The paper tested every unrefuted conjecture on all connected graphs with n ≤ 9, on structured families up to n = 2000 (k-ary trees, hypercubes, random regular graphs, grids, spiders, dumbbells) and on closed-form families up to n = 10¹⁵. Conjectures 1 and 7 were also run on all 11.7 million connected graphs with n = 10; Conjecture 2 was not.
-- Status search on 2026-12-01 (arXiv listings, web search for the formula, the omega-institute preregistration repo): nothing found that settles Conjecture 2 or any other Section 7 conjecture.
+- Wang and Zhu's preprint, posted on Hexagon on 2026-11-29, gives the same graph, including the same graph6 representative in its enumeration. It provides an exact certificate, establishes minimum order and uniqueness up to isomorphism by exact computation, and gives counterexamples at every order n ≥ 11. The preprint also proves that the supremum of λ₂ − μ₁ + 2 is 1 and is never attained. [Wang and Zhu, Theorems 1–3 and 5](https://hexagonmath.org/pdf/2611.01139v1)
 
 ## Reproduction of the paper
 `reproduce.py` prints 38 checks; 37 agree and the remaining one is a boundary case of the paper's wording (below).
@@ -70,7 +70,6 @@ Literature note: Conj. 2 is a natural strengthening of the true inequality λ₁
 
 ## Open leads
 - (Done 2026-12-02: D(4,3) is the unique counterexample on 11 vertices.) Next: n = 12 (≈ 1.6 × 10¹¹ graphs) is out of reach with this method; D(5,2) is known there.
-- What is sup (λ₂ − μ₁ + 2)? On D(k,8) the violation grows to 0.345 at k = 40; it may converge to a constant.
 - The same "unsaturated attachment vertex" idea is worth trying on the other Laplacian-versus-adjacency conjectures of the corpus (e.g. the 16,630 open ones in the paper's archive, not fetched).
 - Contact the author before any public announcement (CLAUDE.md etiquette).
 

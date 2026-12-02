@@ -1,0 +1,7 @@
+{"k": 30, "vertices": 60, "edges": 465, "rank": 60, "randic": "sqrt(30) + 29/2"}
+{"k": 31, "vertices": 62, "edges": 496, "rank": 62, "randic": "sqrt(31) + 15"}
+{"k": 32, "vertices": 64, "edges": 528, "rank": 64, "randic": "4*sqrt(2) + 31/2"}
+{"k": 33, "vertices": 66, "edges": 561, "rank": 66, "randic": "sqrt(33) + 16"}
+{"k": 34, "vertices": 68, "edges": 595, "rank": 68, "randic": "sqrt(34) + 33/2"}
+{"k": 35, "vertices": 70, "edges": 630, "rank": 70, "randic": "sqrt(35) + 17"}
+{"k": 36, "vertices": 72, "edges": 666, "rank": 72, "randic": "47/2"}
