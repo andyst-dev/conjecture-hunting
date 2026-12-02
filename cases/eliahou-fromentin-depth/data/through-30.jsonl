@@ -1,0 +1,2 @@
+{"type": "run", "version": 1, "through": 30, "statement": "Eliahou–Fromentin Conjecture 5.6 for depth at most d, and the strict reverse inequality at exact depth five in Remark 5.5.", "source": "https://arxiv.org/pdf/1811.10295", "scope": "All numerical semigroups of each genus through the inclusive bound; all distinct depth caps d >= 2, and exact depth five for genus >= 21.", "target_digest": "87730125902dc435ab91ff2a5b318e62b7faada0e1da3fea2d14cd4be76cf724"}
+{"type": "coverage", "tested": 445, "candidates": 0}

@@ -86,8 +86,8 @@ def evaluator(values):
     return evaluate
 
 
-def screen(groups, samples):
-    evaluate = evaluator(invariants(samples))
+def screen(groups, samples, invariant_fn=invariants):
+    evaluate = evaluator(invariant_fn(samples))
     rows = []
     with np.errstate(all="ignore"):
         for (left, right), entries in groups.items():

@@ -1,0 +1,2 @@
+{"type": "run", "version": 1, "through": 60, "statement": "BBFM Conjecture 3: the even-degree coefficient subsequence of num(n,x) is unimodal.", "source": "https://arxiv.org/html/2605.10512v1#S3", "scope": "Every ordinary partition numerator from n=1 through the inclusive bound, using consecutive even degrees.", "target_digest": "dfa48fbe462da323163cccfdbd09087197dc2ef4f944b03de5267d23fcb648e5"}
+{"type": "coverage", "tested": 60, "candidates": 0}

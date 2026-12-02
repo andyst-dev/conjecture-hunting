@@ -86,7 +86,8 @@ def replay(target, path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("list", help="show available case IDs")
+    listing = commands.add_parser("list", help="show available case IDs")
+    listing.add_argument("--all", action="store_true", help="include cases with standalone workflows")
     run = commands.add_parser("run", help="check a bounded domain and write a JSONL report")
     verify = commands.add_parser("replay", help="recompute every sample and compare the whole report")
     for sub in (run, verify):
@@ -95,6 +96,11 @@ def main():
     run.add_argument("--through", required=True, type=int, help="inclusive target-specific bound")
     args = parser.parse_args()
     if args.command == "list":
+        if args.all:
+            for doc in sorted(CASES.glob("*/CASE.md")):
+                mode = "run/replay" if (doc.parent / "hunt_target.py").is_file() else "standalone"
+                print(f"{doc.parent.name}\t{mode}\t{doc.relative_to(CASES.parent)}")
+            return
         for file in sorted(CASES.glob("*/hunt_target.py")):
             print(file.parent.name)
         return

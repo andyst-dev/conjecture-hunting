@@ -8,12 +8,19 @@ Use one command to enumerate a finite family, check a statement, record every ca
 .venv/bin/python -m math_hunt replay zeng-narayana-12-8 minors.jsonl
 ```
 
+Use `list --all` for the full case inventory. Each row gives the case ID, whether it supports `run/replay` or has a standalone workflow, and the path to its reproduction instructions. Plain `list` prints only runnable target IDs.
+
 The example checks all 1,004 nonempty minors across the four leading 5 × 5 blocks of Zeng’s matrices. The bound has a mathematical meaning specific to each target.
 
 | Case ID | One sample | Inclusive bound |
 |---|---|---|
 | bbfm-binary-shape | One binary numerator and one journal conjecture (6 or 7) | Largest n |
+| tamura-asymmetry-trees | One unlabeled tree on at least four vertices | Largest tree order |
+| thawinrak-support | Integral rank function on four labeled elements | Maximum singleton rank |
+| bbfm-even-numerator | Even-degree coefficients of the ordinary numerator | Largest n |
 | bbfm-denominator-4 | Ordinary partition denominator polynomial | Largest n, excluding 3, 5, 6, 7 |
+| cluv-inversion-4-4 | One adjacent-length comparison for a permutation avoidance class | Largest permutation length |
+| eliahou-fromentin-depth | One depth-refined Fibonacci inequality for numerical semigroup counts | Largest genus |
 | cherukupally-a-n | Integer n with n ≥ 2 | Largest n |
 | ooms-log-concavity | Coprime positive block sizes b ≤ a | Largest a |
 | zeng-narayana-12-8 | One minor of one polynomial matrix | Leading block size |

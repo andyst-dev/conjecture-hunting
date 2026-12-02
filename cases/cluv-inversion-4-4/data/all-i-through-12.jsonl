@@ -1,0 +1,2 @@
+{"type": "run", "version": 1, "through": 12, "statement": "For each i and k, av_n^k({1324} union B_i) is weakly increasing in n (Conjecture 4.4).", "source": "https://arxiv.org/pdf/2604.01143v2", "scope": "All adjacent lengths 1 <= n < the inclusive bound; all i and attainable k, by saturation in i.", "target_digest": "58c96344c6fef8934b71b8f45eeb109b545ad5bd7cb5583fd7393be7f63a7e38"}
+{"type": "coverage", "tested": 66, "candidates": 0}

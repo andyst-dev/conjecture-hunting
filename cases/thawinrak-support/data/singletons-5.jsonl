@@ -1,0 +1,2 @@
+{"type": "run", "version": 1, "through": 5, "statement": "Thawinrak 1.2: the lattice-point support counts divided by binom(4,k) are log-concave.", "source": "https://arxiv.org/html/2611.35499v1", "scope": "All integral polymatroid rank functions on four labeled elements with each singleton rank at most the inclusive bound.", "target_digest": "17b9dd871d4da2ea0abaaa71966d07a9d7f69fd294e7d965580af98156e256ee"}
+{"type": "coverage", "tested": 3084852, "candidates": 0}

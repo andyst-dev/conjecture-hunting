@@ -10,7 +10,7 @@ All work here is **AI-assisted and unrefereed**. See the [research protocol](CLA
 - **Find a search to extend.** The Ooms search checked 7,938 spectra beyond Coll’s smaller-block bound. Zeng’s conjecture passed checks on 201,572 polynomial minors. Both results have finite coverage. Each write-up gives the exact range and replay command. [Ooms](cases/ooms-log-concavity/CASE.md) · [Zeng](cases/zeng-narayana-12-8/CASE.md)
 - **Identify prior results.** The minimum-order counterexample to Cazenave’s spectral Conjecture 2 and the cop-win graph counts for orders 10 and 11 already appear in the literature. These cases reproduce the published results. [Spectral Conjecture 2](cases/cazenave-spectral/CASE.md) · [Cop-win counts](cases/copwin-count-a220840/CASE.md)
 
-To test a conjecture on integers, spectra, polynomial matrices or graphs, start with the [general mathematical search harness](math_hunt/README.md). List installed targets with `python -m math_hunt list`. A new case supplies its own generator, mathematical check and reference examples.
+To test a conjecture on integers, spectra, polynomial matrices or graphs, start with the [general mathematical search harness](math_hunt/README.md). Use `python -m math_hunt list --all` to see which cases support run/replay and where each case documents its workflow. A new case supplies its own generator, mathematical check and reference examples.
 
 To run a targeted corpus search, use the [rank–Randić search guide](scout/rank_randic/README.md). It includes a replay command, configurable graph sizes and an independent certificate checker.
 
@@ -18,9 +18,14 @@ To run a targeted corpus search, use the [rank–Randić search guide](scout/ran
 
 | Case | Source | Status |
 |---|---|---|
+| [Four additional Duhamel–Cazenave entries on windmills](cases/cazenave-windmills/CASE.md) | Spectral conjecture archive accompanying arXiv:2611.03879 | Entry 234066 fails on 38 vertices. Three radius bounds fail on a common 65-vertex graph. All 150 flagged entry/graph pairs certified. |
 | [Duhamel–Cazenave, rank–Randić sweep](cases/cazenave-rank-randic-sweep/CASE.md) | Spectral conjecture archive accompanying arXiv:2611.03879 | 364 open-labelled source entries have certified counterexamples, including equivalent statements and three previously verified IDs. Entry 200574 fails on 824 vertices. |
 | [BBFM, binary subsum numerators](cases/bbfm-binary-shape/CASE.md) | Ramanujan Journal 70, 46 (2026), Conjs. 6–7 | Unimodality holds for 2 ≤ n ≤ 1,024 and log-concavity for 6 ≤ n ≤ 1,024, checked exactly. |
 | [Ballantine–Beck–Feigon–Maurischat, Conjecture 4](cases/bbfm-denominator-4/CASE.md) | arXiv:2605.10512v1 | No violation of denominator log-concavity for all 252 eligible n through 256. All 3,771,477 internal inequalities checked exactly. |
+| [Thawinrak, Conjecture 1.2](cases/thawinrak-support/CASE.md) | arXiv:2611.35499v1 | All 3,084,852 integral rank functions on four labeled elements with singleton ranks at most 5 pass. |
+| [BBFM, ordinary even numerator](cases/bbfm-even-numerator/CASE.md) | arXiv:2605.10512v1, Conj. 3 | Even-degree subsequences are unimodal for all n through 60. The full-degree convention already fails at n=2. |
+| [Claesson et al., inversion monotonicity, Conjecture 4.4](cases/cluv-inversion-4-4/CASE.md) | arXiv:2604.01143v2 | All 1,991 inversion-count inequalities hold for adjacent lengths through 12 and every distinct restriction in this range. |
+| [Eliahou–Fromentin, numerical semigroup depth](cases/eliahou-fromentin-depth/CASE.md) | arXiv:1811.10295, Conj. 5.6 and Remark 5.5 | All 445 comparisons through genus 30 pass. At exact depth five the strict inequality fails at genus 20 and holds at genus 21, the first conjectured genus. |
 | [Zeng, Conjecture 12.8](cases/zeng-narayana-12-8/CASE.md) | arXiv:2610.28691v2 | 201,572 minors checked exactly across the four matrices, including every minor in the leading 9 × 9 blocks. All coefficients are nonnegative. |
 | [Khan–Haidar, Conj. 7.6](cases/khan-haidar-7.6/CASE.md) | arXiv:2611.21670 | No counterexample in the classes searched; 2 resistance-regular graphs not among the paper's listed examples |
 | [Costa–Luu–Wood–Yip, CDM](cases/cdm-alpha2/CASE.md) | arXiv:2512.17114 | No counterexample on ≤ 17 vertices, exhaustive (paper: ≤ 11); reduction to maximal triangle-free graphs |
