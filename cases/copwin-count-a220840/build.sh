@@ -11,4 +11,6 @@ cd ..
 ln -sf $N/geng geng
 gcc -O3 -o dismantle dismantle.c
 gcc -O3 -o copgame copgame.c
+gcc -O3 -o cop2 cop2.c
+gcc -O3 -o capture capture.c
 echo "run: ./geng -cq 10 | ./dismantle ; ./geng -cq 10 | ./copgame"

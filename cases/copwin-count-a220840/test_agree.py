@@ -28,3 +28,16 @@ for n in range(1, 10):
         py = [int(py_copwin(nx.from_graph6_bytes(s))) for s in g6]
         assert py == a, n
     print(n, len(g6), sum(a), "agree" + (" (+python)" if n <= 7 else ""))
+
+# Two-cop solver: the shortcuts (domination number <= 2, cop-win) must not change any answer,
+# every connected graph with n <= 8 has cop number <= 2, and the Petersen graph needs 3 cops.
+for n in range(4, 9):
+    g6 = subprocess.run(["./geng", "-cq", str(n)], capture_output=True, check=True).stdout
+    fast = subprocess.run(["./cop2", "-v"], input=g6, capture_output=True, check=True).stdout.split()
+    full = subprocess.run(["./cop2", "-g"], input=g6, capture_output=True, check=True).stdout.split()
+    fullv = subprocess.run(["./cop2", "-v"], input=g6, capture_output=True, check=True).stdout.split()
+    assert fast == fullv and all(x == b"1" for x in fast), n
+    assert int(full[3]) == len(fast), n          # full game, no shortcuts: all <= 2
+pet = nx.to_graph6_bytes(nx.petersen_graph(), header=False)
+assert subprocess.run(["./cop2", "-g"], input=pet, capture_output=True, check=True).stdout.split()[3] == b"0"
+print("cop2: n <= 8 all have c(G) <= 2 with and without shortcuts; Petersen needs 3")

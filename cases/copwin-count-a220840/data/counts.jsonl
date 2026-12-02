@@ -9,3 +9,6 @@
 {"n": 9, "connected": 261080, "copwin_dismantle": 65561, "copwin_game": 65561, "oeis_A220840": 65561}
 {"n": 10, "connected": 11716571, "copwin_dismantle": 2258314, "copwin_game": 2258314, "oeis_A220840": 2258313, "note": "mismatch with OEIS / Baird et al.; agrees with arXiv:2611.37649"}
 {"n": 11, "connected": 1006700565, "copwin_dismantle": 151084672, "copwin_game": 151084672, "parts": {"0/2": [486517226, 73235662], "1/2": [520183339, 77849010]}, "note": "new term; both methods agree on both geng parts"}
+{"n": 10, "copnumber_le2": 11716570, "copnumber_ge3": ["ICOf@pSb? (Petersen graph)"], "f2_derived": 9458256, "baird_f2": 9458257, "baird_f3": 1, "method": "cop2.c two-cop retrograde game (shortcuts: domination number <= 2, cop-win)"}
+{"n": 10, "capture_time_histogram": {"1": 274668, "2": 1454291, "3": 431486, "4": 82649, "5": 14021, "6": 1199}, "method": "capture.c"}
+{"n_le_9_capture_time_histograms": {"7": {"1": 156, "2": 238, "3": 9}, "8": {"1": 1044, "2": 2577, "3": 163, "4": 7}, "9": {"1": 12346, "2": 46165, "3": 6285, "4": 703, "5": 62}}}
