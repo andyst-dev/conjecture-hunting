@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><title>Adjacency rank and the Randić exponent</title>
+<style>body{font:17px Georgia,serif;max-width:760px;margin:3em auto;line-height:1.45}section+section{break-before:page}h2{font-size:1.2em}a{color:#205668}blockquote{margin:1em 2em}</style></head><body>
+<section>
+<h1>Adjacency rank and the Randić exponent</h1>
+<small>Research note · 2 December 2026 · AI-assisted, unrefereed</small>
+<p>For every real p &lt; 3/2 and every C &gt; 0 there is a finite, simple, connected bipartite graph with adjacency rank greater than C R<sup>p</sup>. Here rank is over the reals and R is the sum of 1/√(d(u)d(v)) over unordered edges. In particular, the proposed universal exponent 4/3 fails.</p>
+<h2>A rank calculation on a known construction</h2>
+<p>Akbari, Ghasemi Nezhad, Ghazizadeh, Haslegrave and Tohidi use a generalized windmill to obtain a small Randić index relative to the matching number. We specialize their graph to integer weights in the calculation of R and compute its adjacency rank. <a href="https://arxiv.org/html/2402.12884v2#S5">Akbari et al., §5, Proposition 7 (2024).</a></p>
+<p>Take an even integer s ≥ 2. Start with n = s³ vertices in disjoint matched pairs. Join each of them to each of h = s − 1 further vertices, called hubs. There are no edges between hubs. A matched vertex has degree s and a hub has degree s³. The n/2 matching edges have weight 1/s, and the nh edges to hubs have weight 1/s². Therefore</p>
+<blockquote>R = n/(2s) + nh/s² = 3s²/2 − s.</blockquote>
+<p>Write a kernel vector as (x,y) on the matched vertices and the hubs. Put T equal to the sum of the hub coordinates. The row of each matched vertex forces its partner’s coordinate to equal −T. Every hub row then gives −nT = 0. Thus x = 0 and the only condition on y is that its sum vanish. The nullity is h − 1, so the rank is n + 1 = s³ + 1.</p>
+<h2>The connected bipartite example</h2>
+<p>Take two copies of the vertex set and lift each original edge uv to the two cross-edges u₀v₁ and v₀u₁. This double cover is connected: the original graph is connected and its triangles give odd closed walks, so either parity of a walk can be realized. Each edge weight occurs twice. The adjacency matrix has zero diagonal blocks and two copies of the original adjacency matrix off the diagonal, so its rank also doubles.</p>
+<blockquote>rank = 2(s³ + 1),   R = 3s² − 2s.</blockquote>
+<p>The ratio rank/R<sup>p</sup> is asymptotic to (2/3<sup>p</sup>) s<sup>3−2p</sup>. It diverges for every p &lt; 3/2. With s = 8 the bipartite example already gives rank 1,026 and R = 176, with 1,026³ &gt; 176⁴.</p>
+</section>
+<section>
+<h1>Consequences and verification</h1>
+<h2>What is known at exponent 3/2?</h2>
+<p>Kalchuk reports a Lean-verified inequality R(G) ≥ ν(G)<sup>2/3</sup> for every finite simple graph, where ν is the maximum matching size. This is an external, unrefereed result; its formalization was not rerun for this note. The lower-exponent obstruction on page 1 is independent of it. <a href="https://doi.org/10.5281/zenodo.24662114">Kalchuk, research preprint (2026).</a></p>
+<p>Assuming that matching inequality, every graph satisfies rank(A) ≤ (2R)<sup>3/2</sup>. Indeed, let r be the rank and take a nonsingular r × r minor of A. Some term of its determinant is nonzero. The r entries in that term select distinct rows and distinct columns and therefore form a matching of size r in the bipartite double cover. The cover has index 2R. Applying the matching inequality there gives r ≤ ν(cover) ≤ (2R)<sup>3/2</sup>. Together with page 1 this identifies the exponent. The best multiplicative constant for rank is a separate question.</p>
+<h2>A finite certificate for the conjecture corpus</h2>
+<p>Entry 1128 in the Duhamel–Cazenave archive asserts rank(A) ≤ 3R. For s = 4 the original windmill has 64 matched vertices and three hubs. Its rank is 65 and its index is 20. The comparison 65 &gt; 60 gives an exact counterexample on 67 vertices. The repository also contains a smaller 60-vertex example from a different family. <a href="https://www.lamsade.dauphine.fr/~cazenave/papers/preuves_spectrales.zip">Source corpus.</a></p>
+<p>The computational appendix contains witnesses for 364 distinct source IDs, including equivalent inequalities. Those certificates use complete bipartite cores with private leaves. The claims about all exponents on page 1 follow from the windmill calculation. We make no priority claim for those rank consequences.</p>
+<h2>Replaying the appendix</h2>
+<p>Run the following from the appendix directory with Python 3, NetworkX, NumPy and python-flint installed.</p>
+<blockquote>python verify_windmill.py<br/>python verify_sweep.py</blockquote>
+<p>The first program builds the windmills and covers at s = 2, 4 and 8. It certifies real rank by matching a modular lower bound to the upper bound from identical hub rows. It sums rational edge weights directly. The second reads the two JSONL files in data/ and verifies all 364 original prefix inequalities with rigorous interval arithmetic. To check every ID against the authors’ CSV as well, pass its extracted path with --csv.</p>
+</section></body></html>

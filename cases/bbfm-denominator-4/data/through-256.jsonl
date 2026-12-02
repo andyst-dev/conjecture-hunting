@@ -1,0 +1,2 @@
+{"type": "run", "version": 1, "through": 256, "statement": "For positive n outside {3,5,6,7}, den(n,x) has log-concave coefficients.", "source": "https://arxiv.org/html/2605.10512v1#S3", "scope": "Each eligible integer up to the inclusive bound; every internal coefficient is checked.", "target_digest": "8fde6f808a1c792d8ff3477c47551482a7642b0c418c18df1e49d7bf1a3a3859"}
+{"type": "coverage", "tested": 252, "candidates": 0}

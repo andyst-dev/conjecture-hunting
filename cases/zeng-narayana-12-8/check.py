@@ -25,8 +25,7 @@ def entry(n, k, kind):
     return value
 
 
-def scan(kind, shifted, row_indices, col_indices):
-    size = len(row_indices)
+def determinants(kind, shifted, row_indices, col_indices):
     matrix = [[entry(i + j if shifted else i, j, kind) for j in col_indices]
               for i in row_indices]
 
@@ -40,6 +39,12 @@ def scan(kind, shifted, row_indices, col_indices):
             result += term if k % 2 == 0 else -term
         return result
 
+    return det
+
+
+def scan(kind, shifted, row_indices, col_indices):
+    size = len(row_indices)
+    det = determinants(kind, shifted, row_indices, col_indices)
     leading = row_indices == col_indices == tuple(range(size))
     if leading and not shifted:
         example = [0,0,0,2,2,2,1] if kind == 'A' else [0,0,2,6,6,4,1]

@@ -10,10 +10,17 @@ All work here is **AI-assisted and unrefereed**. See the [research protocol](CLA
 - **Find a search to extend.** The Ooms search checked 7,938 spectra beyond Coll’s smaller-block bound. Zeng’s conjecture passed checks on 201,572 polynomial minors. Both results have finite coverage. Each write-up gives the exact range and replay command. [Ooms](cases/ooms-log-concavity/CASE.md) · [Zeng](cases/zeng-narayana-12-8/CASE.md)
 - **Identify prior results.** The minimum-order counterexample to Cazenave’s spectral Conjecture 2 and the cop-win graph counts for orders 10 and 11 already appear in the literature. These cases reproduce the published results. [Spectral Conjecture 2](cases/cazenave-spectral/CASE.md) · [Cop-win counts](cases/copwin-count-a220840/CASE.md)
 
+To test a conjecture on integers, spectra, polynomial matrices or graphs, start with the [general mathematical search harness](math_hunt/README.md). List installed targets with `python -m math_hunt list`. A new case supplies its own generator, mathematical check and reference examples.
+
+To run a targeted corpus search, use the [rank–Randić search guide](scout/rank_randic/README.md). It includes a replay command, configurable graph sizes and an independent certificate checker.
+
 ## Cases
 
 | Case | Source | Status |
 |---|---|---|
+| [Duhamel–Cazenave, rank–Randić sweep](cases/cazenave-rank-randic-sweep/CASE.md) | Spectral conjecture archive accompanying arXiv:2611.03879 | 364 open-labelled source entries have certified counterexamples, including equivalent statements and three previously verified IDs. Entry 200574 fails on 824 vertices. |
+| [BBFM, binary subsum numerators](cases/bbfm-binary-shape/CASE.md) | Ramanujan Journal 70, 46 (2026), Conjs. 6–7 | Unimodality holds for 2 ≤ n ≤ 1,024 and log-concavity for 6 ≤ n ≤ 1,024, checked exactly. |
+| [Ballantine–Beck–Feigon–Maurischat, Conjecture 4](cases/bbfm-denominator-4/CASE.md) | arXiv:2605.10512v1 | No violation of denominator log-concavity for all 252 eligible n through 256. All 3,771,477 internal inequalities checked exactly. |
 | [Zeng, Conjecture 12.8](cases/zeng-narayana-12-8/CASE.md) | arXiv:2610.28691v2 | 201,572 minors checked exactly across the four matrices, including every minor in the leading 9 × 9 blocks. All coefficients are nonnegative. |
 | [Khan–Haidar, Conj. 7.6](cases/khan-haidar-7.6/CASE.md) | arXiv:2611.21670 | No counterexample in the classes searched; 2 resistance-regular graphs not among the paper's listed examples |
 | [Costa–Luu–Wood–Yip, CDM](cases/cdm-alpha2/CASE.md) | arXiv:2512.17114 | No counterexample on ≤ 17 vertices, exhaustive (paper: ≤ 11); reduction to maximal triangle-free graphs |

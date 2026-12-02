@@ -1,0 +1,2 @@
+{"type": "run", "version": 1, "through": 1024, "statement": "The binary subsum numerator is unimodal for n >= 2 and log-concave for n >= 6.", "source": "https://doi.org/10.1007/s11139-026-01419-0", "scope": "One (conjecture, n) per applicable positive integer through the bound. Weak inequalities.", "target_digest": "95b7c8992c42bdc4efe19883008ac2ab3b04dd17477aea4c04e2a0dcae35612b"}
+{"type": "coverage", "tested": 2042, "candidates": 0}
