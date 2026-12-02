@@ -24,6 +24,7 @@ All work here is **AI-assisted and unrefereed**. The protocol every case follows
 | [Knor–Sedlar–Škrekovski, Problem 17 (interval index)](cases/kss-interval-index/CASE.md) | arXiv:2610.39966 | No counterexample: dumbbell D_n is the unique pendant-free maximiser for n = 9, 10 and Problem 17(a) holds for n ≤ 10, both exhaustive (paper: no computation). n = 8 has 9 extremal graphs, of which the paper names 3. Weak annealing screen up to n = 30 |
 | [Tamura–Palacios–Petojević, A(T) ≤ A(P_n)](cases/tamura-asymmetry-trees/CASE.md) | arXiv:2610.05663 (Sec. 7) | No counterexample among all trees with n ≤ 21, exhaustive and exact (paper: no computation). A(T) equals the total transmission irregularity |
 | [Cazenave, spectral conjectures (Conj. 2: λ₂ ≤ μ₁ − 2)](cases/cazenave-spectral/CASE.md) | arXiv:2611.03879 (Sec. 7) | **Refuted (unrefereed, authors not yet contacted):** two copies of K₄ − e joined by a path, n = 11, violate Conj. 2; exact standalone verifier. No counterexample on n ≤ 10 (exhaustive float screen), so 11 is the minimum order. Conj. 1, 3–7: no counterexample in an annealing screen n = 10–20 |
+| [Cop-win graphs of order 10 (OEIS A220840)](cases/copwin-count-a220840/CASE.md) | Baird et al. 2014 (arXiv:1308.2841), Table 1; side remark in arXiv:2611.37649 | **Published value refuted:** two independent exact counters give a(10) = 2,258,314, not 2,258,313 (agrees with arXiv:2611.37649); new term a(11) = 151,084,672 |
 
 ## Layout
 ```
