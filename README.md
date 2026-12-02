@@ -1,15 +1,20 @@
 # conjecture-hunting
 
-These are computational attacks on recent, checkable conjectures, mostly from arXiv combinatorics preprints. Each one is done with exact arithmetic, after reproducing the paper's own values, with every attempt logged.
+This repository searches for counterexamples to mathematical conjectures, mostly from combinatorics preprints. Each case records the statement, the method used, and the scope of the result. Some searches use exact arithmetic throughout. Others use floating-point or heuristic screening and identify those limits in the case notes.
 
-**Negative results are published too.** "No counterexample up to X" with a precise coverage table saves the next person from repeating the same search.
+All work here is **AI-assisted and unrefereed**. See the [research protocol](CLAUDE.md).
 
-All work here is **AI-assisted and unrefereed**. The protocol every case follows is in [`CLAUDE.md`](CLAUDE.md).
+## Where to start
+
+- **Check a refutation.** A graph with 72 vertices has adjacency rank 72 and three times its Randić index equals 70.5. That single graph disproves entry 1128 in the Duhamel–Cazenave corpus. Entries 881 and 1140 encode a second inequality and share a separate refutation. Publication priority remains unverified. [Entry 1128](cases/cazenave-rank-randic-1128/CASE.md) · [Entries 881 and 1140](cases/cazenave-rank-randic-881/CASE.md)
+- **Find a search to extend.** The Ooms search checked 7,938 spectra beyond Coll’s smaller-block bound. Zeng’s conjecture passed checks on 201,572 polynomial minors. Both results have finite coverage. Each write-up gives the exact range and replay command. [Ooms](cases/ooms-log-concavity/CASE.md) · [Zeng](cases/zeng-narayana-12-8/CASE.md)
+- **Identify prior results.** The minimum-order counterexample to Cazenave’s spectral Conjecture 2 and the cop-win graph counts for orders 10 and 11 already appear in the literature. These cases reproduce the published results. [Spectral Conjecture 2](cases/cazenave-spectral/CASE.md) · [Cop-win counts](cases/copwin-count-a220840/CASE.md)
 
 ## Cases
 
 | Case | Source | Status |
 |---|---|---|
+| [Zeng, Conjecture 12.8](cases/zeng-narayana-12-8/CASE.md) | arXiv:2610.28691v2 | 201,572 minors checked exactly across the four matrices, including every minor in the leading 9 × 9 blocks. All coefficients are nonnegative. |
 | [Khan–Haidar, Conj. 7.6](cases/khan-haidar-7.6/CASE.md) | arXiv:2611.21670 | No counterexample in the classes searched; 2 resistance-regular graphs not among the paper's listed examples |
 | [Costa–Luu–Wood–Yip, CDM](cases/cdm-alpha2/CASE.md) | arXiv:2512.17114 | No counterexample on ≤ 17 vertices, exhaustive (paper: ≤ 11); reduction to maximal triangle-free graphs |
 | [Benedetti–Menara, Conj. 7.1](cases/benedetti-menara-7.1/CASE.md) | arXiv:2611.08071 | Proved for all m ≤ 8 by SAT, and r = 2 up to m = 12 exhaustively (paper: random tests only) |
@@ -25,18 +30,19 @@ All work here is **AI-assisted and unrefereed**. The protocol every case follows
 | [Tamura–Palacios–Petojević, A(T) ≤ A(P_n)](cases/tamura-asymmetry-trees/CASE.md) | arXiv:2610.05663 (Sec. 7) | No counterexample among all trees with n ≤ 21, exhaustive and exact (paper: no computation). A(T) equals the total transmission irregularity |
 | [Cazenave, spectral conjectures (Conj. 2: λ₂ ≤ μ₁ − 2)](cases/cazenave-spectral/CASE.md) | arXiv:2611.03879 (Sec. 7) | **Refutation reproduced:** D(4,3) violates Conj. 2 by an exact certificate. Exhaustive floating-point screens reproduce the minimum order of 11 and uniqueness at that order established by [Wang and Zhu (2026)](https://hexagonmath.org/2611.01139v1). Conj. 1, 3–7: no counterexample in an annealing screen n = 10–20 |
 | [Duhamel–Cazenave, corpus entry 1128](cases/cazenave-rank-randic-1128/CASE.md) | Spectral conjecture archive accompanying arXiv:2611.03879 | **Refuted:** attaching one leaf to each vertex of a clique violates rank(A) ≤ 3R for every clique size k ≥ 30. Exact verifier and 60-vertex witness. |
+| [Duhamel–Cazenave, corpus entries 881 and 1140](cases/cazenave-rank-randic-881/CASE.md) | Spectral conjecture archive accompanying arXiv:2611.03879 | **Refuted:** the two entries encode rank(A) ≤ 4R. Exact witnesses on 368 and 420 vertices. The ratio rank(A)/R is unbounded even for connected bipartite graphs. |
+| [Diko–Mazák, Conjecture 5](cases/diko-mazak-circulants/CASE.md) | arXiv:2611.41240v1 | Every connected degree-8 circulant of odd order through 25 has even-cycle decomposition index 5. Exact certificates for all 1,287 step sets. |
 | [Cop-win graphs of orders 10 and 11 (OEIS A220840)](cases/copwin-count-a220840/CASE.md) | Baird et al. (2014), Table 1 and [Dochtermann et al. (2023), Table 1](https://github.com/Geometric-and-Combinatorial-Structures/Minimal-graphs-for-contractible-and-dismantlable-properties/blob/main/images/Table-1.png) | **Published counts reproduced:** two independent exact counters give a(10) = 2,258,314 and a(11) = 151,084,672, both published by Dochtermann et al. Baird et al. and OEIS give a(10) = 2,258,313 |
+| [Ooms spectra, maximal-parabolic log-concavity](cases/ooms-log-concavity/CASE.md) | arXiv:2609.27153v1 | All 7,938 coprime pairs tested with smaller block 129–160, larger block at most four times as large, and signed remainder outside 0, ±1, ±2, ±3 satisfy strict internal log-concavity. |
 
-## Layout
-```
-CLAUDE.md      protocol (read this first)
-TEMPLATE.md    case write-up template
-cases/<slug>/  one self-contained folder per conjecture
-shared/        code reused by several cases (filled lazily)
+## Reproduce a result
+
+From the repository root, verify the graph counterexamples for entry 1128 in a Python 3 virtual environment.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install networkx numpy sympy python-flint
+.venv/bin/python cases/cazenave-rank-randic-1128/verify_1128.py
 ```
 
-## Setup
-```
-pip install -r requirements.txt
-cd cases/khan-haidar-7.6 && python3 validate.py
-```
+For other cases, open the linked write-up for its working directory, dependencies, and verification command. Common Python packages are listed in [requirements.txt](requirements.txt). Some searches also require a SAT solver or compiled tools. The [scouting notes](scout/) record candidate selection and follow-up leads.
