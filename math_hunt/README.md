@@ -16,9 +16,12 @@ The example checks all 1,004 nonempty minors across the four leading 5 × 5 bloc
 |---|---|---|
 | bbfm-binary-shape | One binary numerator and one journal conjecture (6 or 7) | Largest n |
 | tamura-asymmetry-trees | One unlabeled tree on at least four vertices | Largest tree order |
+| tree-domination-unimodality | One tree | Maximum paths per hub, plus small trees through order min(bound, 10) |
 | thawinrak-support | Integral rank function on four labeled elements | Maximum singleton rank |
 | bbfm-even-numerator | Even-degree coefficients of the ordinary numerator | Largest n |
 | bbfm-denominator-4 | Ordinary partition denominator polynomial | Largest n, excluding 3, 5, 6, 7 |
+| cluster-single-lamination | One triangulation and lamination, checking all diagonals | Largest polygon order (exhaustive through eight sides) |
+| boolean-lattice-roots | One Boolean lattice | Maximum rank n |
 | cluv-inversion-4-4 | One adjacent-length comparison for a permutation avoidance class | Largest permutation length |
 | eliahou-fromentin-depth | One depth-refined Fibonacci inequality for numerical semigroup counts | Largest genus |
 | cherukupally-a-n | Integer n with n ≥ 2 | Largest n |
@@ -60,3 +63,5 @@ A target has three text fields and three functions. Keep the generator determini
 The first JSONL record stores the statement, source, scope, inclusive bound and SHA-256 of the target file. It fingerprints that adapter only. The remaining records give every candidate with its input, followed by a final count of completed samples and candidates. Output uses a fresh file and becomes visible only after the run succeeds. A zero count of candidates applies only to the stated coverage. Replay reruns the controls and every sample, including passing ones, and compares the full report.
 
 A replay checks reproducibility. For a refutation, independently reconstruct and certify a witness with the case’s standalone verifier, following the [repository protocol](../CLAUDE.md). For example, the Randić target also has [an exact graph verifier](../cases/cazenave-rank-randic-1128/verify_1128.py). The engine accepts trusted Python code. Reading a paper, formalizing its definitions, and choosing a useful family remain part of setting up each case.
+
+Targets can optionally define `margin(sample)` for passing samples. Return a nonnegative `int` or `fractions.Fraction` (smaller is closer), or `None` when no comparison exists. Explain the scale in the case write-up. Reports retain five smallest margins with their samples, breaking ties by enumeration order. Replay recomputes the ranking.

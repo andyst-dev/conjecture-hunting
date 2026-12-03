@@ -1,5 +1,6 @@
 """Run a trusted Python target on a specified finite search space."""
 import argparse
+from fractions import Fraction
 import hashlib
 import json
 import os
@@ -34,6 +35,8 @@ def records(target, through):
         raise ValueError("controls must raise on failure and return None on success")
     yield dict(type="run", version=1, through=through, **{
         k: target[k] for k in ("statement", "source", "scope", "target_digest")})
+    closest = []
+    margin = target.get("margin")
     count = hits = 0
     for sample in target["samples"](through):
         count += 1
@@ -43,6 +46,17 @@ def records(target, through):
                 raise ValueError("violation must return None or a nonempty evidence dictionary")
             hits += 1
             yield dict(type="candidate", index=count, sample=sample, evidence=detail)
+        elif margin is not None:
+            gap = margin(sample)
+            if gap is None:
+                continue
+            if type(gap) not in (int, Fraction) or gap < 0:
+                raise ValueError("passing margin must be a nonnegative int, Fraction or None")
+            closest.append((gap, count, sample))
+            closest.sort(key=lambda entry: entry[:2])
+            del closest[5:]
+    for gap, index, sample in closest:
+        yield dict(type="closest", index=index, sample=sample, margin=str(gap))
     if count == 0:
         raise ValueError("empty search domain for this bound")
     yield dict(type="coverage", tested=count, candidates=hits)

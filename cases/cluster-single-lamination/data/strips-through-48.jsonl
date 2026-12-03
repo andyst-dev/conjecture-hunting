@@ -1,0 +1,7 @@
+{"type": "run", "version": 1, "through": 48, "statement": "On an unpunctured disk with one lamination curve, every arc has a log-concave c-polynomial.", "source": "arXiv:2508.04396v4, Conjecture 1.", "scope": "Start at ear 0 and advance either frontier endpoint until the opposite ear. All turn words and admissible lamination endpoint pairs through 17 sides; above 17, structured and seeded words with selected endpoint pairs per word.", "target_digest": "5bfbe304c12697028d46cc677c5298a0597b6adb094b345238b58ca6b57a0ca2"}
+{"type": "closest", "index": 1746321, "sample": ["LRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLR", [0, 24]], "margin": "14719/60125"}
+{"type": "closest", "index": 1745409, "sample": ["LRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRL", [0, 23]], "margin": "3253/12987"}
+{"type": "closest", "index": 1746320, "sample": ["LRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLR", [0, 23]], "margin": "70153/277992"}
+{"type": "closest", "index": 1746333, "sample": ["LRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLR", [24, 47]], "margin": "70153/277992"}
+{"type": "closest", "index": 1744551, "sample": ["LRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLR", [0, 23]], "margin": "10/39"}
+{"type": "coverage", "tested": 1746843, "candidates": 0}

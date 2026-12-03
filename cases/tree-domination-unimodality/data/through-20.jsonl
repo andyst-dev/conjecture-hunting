@@ -1,0 +1,7 @@
+{"type": "run", "version": 1, "through": 20, "statement": "For each tree, its counts of dominating sets by size form a weakly unimodal sequence.", "source": "Tree restriction of Alikhani–Peng, discussed in Beaton–Schoonhoven, arXiv:2411.02288v1.", "scope": "Three hubs adjacent to a root, with 1 <= a <= b <= c <= bound disjoint three-vertex paths attached to the hubs respectively; also all unlabeled trees of orders 2 through min(bound, 10). Samples count family entries.", "target_digest": "9126ff8c0cdcfbbfcefe5df55a4f5033173c86b4b84aac4b332aa9dfa7f206cc"}
+{"type": "closest", "index": 1536, "sample": "18,20,20", "margin": "4329466308414141181736057214397808604624011/219064428504065877699807476289460548355447401"}
+{"type": "closest", "index": 1538, "sample": "19,19,20", "margin": "227712941585342767235606755362993154078147/11517801957282427073378459213586370235291413"}
+{"type": "closest", "index": 1522, "sample": "17,17,18", "margin": "3056621410357391324719546686563140781/151088224250967622016273441147888028531"}
+{"type": "closest", "index": 1515, "sample": "16,18,18", "margin": "52067494261052513912661406622251536281/2572174795354928538539796285282855918318"}
+{"type": "closest", "index": 1513, "sample": "16,17,19", "margin": "52131935222866490038453831682692545481/2575318229866559606260918996889837933944"}
+{"type": "coverage", "tested": 1740, "candidates": 0}

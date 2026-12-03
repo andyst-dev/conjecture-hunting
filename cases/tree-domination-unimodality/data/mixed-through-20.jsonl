@@ -1,0 +1,7 @@
+{"type": "run", "version": 1, "through": 20, "statement": "For each tree, its counts of dominating sets by size form a weakly unimodal sequence.", "source": "Tree restriction of Alikhani–Peng, discussed in Beaton–Schoonhoven, arXiv:2411.02288v1.", "scope": "Connect two hubs by a path of 1 to 4 edges. Choose two distinct branch types in the declared order and attach 1 through bound copies of each type independently at its respective hub.", "target_digest": "99271f4d206f68b181eac707fe98d41ec5fb0d8b5b5f08065be8f4d4dad4e570"}
+{"type": "closest", "index": 23995, "sample": ["fork", "broom", 20, 19, 3], "margin": "14185318292251781249627510518722694997920/696386013108285928041398310465807680962687"}
+{"type": "closest", "index": 23920, "sample": ["fork", "broom", 19, 20, 4], "margin": "7256659548129446956116224759898731315542/351082944220649172621837642555251909795397"}
+{"type": "closest", "index": 23837, "sample": ["fork", "broom", 18, 20, 1], "margin": "4865659506989855772225160680390984647290/231860508782962282018051290038398672929599"}
+{"type": "closest", "index": 23834, "sample": ["fork", "broom", 18, 19, 2], "margin": "659161687258528456199901731638388434084/31030820354172927928671524406644593461601"}
+{"type": "closest", "index": 23829, "sample": ["fork", "broom", 18, 18, 1], "margin": "2061378513276753748038065534624391995/95647932578822181837598315208855182184"}
+{"type": "coverage", "tested": 24000, "candidates": 0}

@@ -1,0 +1,2 @@
+{"type": "run", "version": 1, "through": 5, "statement": "The Ehrhart h-star polynomial of the order polytope of B_n has only real roots.", "source": "Lundström and Saud Maia Leite, arXiv:2504.05123v5, Conjecture 6.9.", "scope": "All Boolean lattices of ranks 1 through the inclusive bound.", "target_digest": "43d123cb7c02c3f36048d1aca60bd77ef8132b3b755b392df2aae05ac5f82a1c"}
+{"type": "coverage", "tested": 5, "candidates": 0}

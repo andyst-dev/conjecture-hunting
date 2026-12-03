@@ -1,0 +1,2 @@
+{"type": "run", "version": 1, "through": 32, "statement": "On an unpunctured disk with one lamination curve, every arc has a log-concave c-polynomial.", "source": "arXiv:2508.04396v4, Conjecture 1.", "scope": "All labeled triangulations and admissible boundary-edge pairs for 4–8 sides; then 100 seeded triangulation/edge-pair draws per order up to the bound. Each sample checks every internal diagonal, including initial arcs.", "target_digest": "0e75fedbf073c00e9f9e4a6b67fb9123c6d28a9e46b28b71450e64cf30057ed6"}
+{"type": "coverage", "tested": 5783, "candidates": 0}
