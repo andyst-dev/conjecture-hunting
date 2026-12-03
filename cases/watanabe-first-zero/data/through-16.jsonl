@@ -1,0 +1,2 @@
+{"type": "run", "version": 1, "through": 16, "statement": "A nontrivial connected finite cover with pulled-back positive couplings has a strictly earlier first Lee–Yang zero.", "source": "Yusuke Watanabe, arXiv:2612.02542v1, Conjecture 1.", "scope": "For each seed 1 through the bound, sample one connected three-lift each of Q3 and K4,4 and three coupling profiles.", "target_digest": "3b3ba3189c5ae20b208b4e0461f08d52ed6440d50ba7b68b658d8098c6f81de9"}
+{"type": "coverage", "tested": 96, "candidates": 0}

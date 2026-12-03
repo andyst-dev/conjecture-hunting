@@ -1,0 +1,2 @@
+{"type": "run", "version": 1, "through": 4, "statement": "A nontrivial connected finite cover with pulled-back positive couplings has a strictly earlier first Lee–Yang zero.", "source": "Yusuke Watanabe, arXiv:2612.02542v1, Conjecture 1.", "scope": "For both bases and layouts fix the first cut weight to every reduced dyadic fraction of denominator at most 2^bound in (0,1). Certify strict root ordering for every second cut weight in (0,1).", "target_digest": "60b75bbd322ec08f04b118f495a0e075a986d208f8aba1710a1ede6f424e9afa"}
+{"type": "coverage", "tested": 60, "candidates": 0}

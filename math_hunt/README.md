@@ -17,6 +17,7 @@ The example checks all 1,004 nonempty minors across the four leading 5 × 5 bloc
 | bbfm-binary-shape | One binary numerator and one journal conjecture (6 or 7) | Largest n |
 | tamura-asymmetry-trees | One unlabeled tree on at least four vertices | Largest tree order |
 | tree-domination-unimodality | One tree | Maximum paths per hub, plus small trees through order min(bound, 10) |
+| watanabe-first-zero | One seeded lift and coupling profile | Largest seed, six comparisons per seed |
 | thawinrak-support | Integral rank function on four labeled elements | Maximum singleton rank |
 | bbfm-even-numerator | Even-degree coefficients of the ordinary numerator | Largest n |
 | bbfm-denominator-4 | Ordinary partition denominator polynomial | Largest n, excluding 3, 5, 6, 7 |

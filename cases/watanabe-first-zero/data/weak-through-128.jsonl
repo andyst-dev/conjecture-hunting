@@ -1,0 +1,7 @@
+{"type": "run", "version": 1, "through": 128, "statement": "A nontrivial connected finite cover with pulled-back positive couplings has a strictly earlier first Lee–Yang zero.", "source": "Yusuke Watanabe, arXiv:2612.02542v1, Conjecture 1.", "scope": "Cube and K4,4; adjacent or disjoint twisted edges, swaps (01) and (12). Ordinary cut weight 2/3, twisted cut weight 1-2^(-r), r a power of two through the bound. Score is a rational lower bound on the difference of the largest cosine roots.", "target_digest": "f5dde0007648a025dedf42c7fb63ba838486af1ef1c13c1afa4b01012eb9517a"}
+{"type": "closest", "index": 29, "sample": ["cube", "adjacent", 128], "margin": "5476294659859968814732574767/310472410118930627321514134350567283676156901672"}
+{"type": "closest", "index": 31, "sample": ["K44", "adjacent", 128], "margin": "7289421240511935808764113517/334090546843959754675905233491710484747228135390"}
+{"type": "closest", "index": 30, "sample": ["cube", "disjoint", 128], "margin": "4326351032109500950227328801/180252426111321781474201299575511228164110244955"}
+{"type": "closest", "index": 32, "sample": ["K44", "disjoint", 128], "margin": "39151780383999306192807632823/1498587858203667002176212684590118062867928915308"}
+{"type": "closest", "index": 25, "sample": ["cube", "adjacent", 64], "margin": "3999920344525542443/52799241861999523675167253305"}
+{"type": "coverage", "tested": 32, "candidates": 0}
